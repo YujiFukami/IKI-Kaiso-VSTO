@@ -186,7 +186,7 @@
 <header>
   <h1>階層化フォーム (Kaiso)</h1>
   <p class="subtitle">Excel VBA プロジェクトを解析し、プロシージャ・宣言メンバーの階層・参照関係を可視化する VSTO アドイン</p>
-  <span class="version-badge">v<!--ver-->3.1.0.57<!--/ver--></span>
+  <span class="version-badge">v<!--ver-->3.1.0.58<!--/ver--></span>
 </header>
 
 <div class="download-section">
@@ -230,8 +230,8 @@
     <li>必須コンポーネント (.NET Framework 4.8 / VSTO Runtime) が未インストールなら自動で導入されます</li>
     <li>インストール確認ダイアログで <strong>「インストール」</strong> をクリック<br>
         <span class="note">(STEP 1 で証明書を登録済みなら、これでインストールが完了します)</span></li>
-    <li>Excel を起動 → リボンの <strong>「開発」</strong> タブの右端に <strong>「階層化フォーム」</strong> グループが表示されれば完了
-        <span class="note">(「開発」タブが非表示の場合は、Excel → オプション → リボンのユーザー設定 で「開発」にチェックを入れてください)</span></li>
+    <li>Excel を起動 → リボンに <strong>「階層化フォーム」</strong> タブが表示されれば完了
+        <span class="note">(v3.1.0.57 までは「開発」タブの右端の「階層化フォーム」グループでした)</span></li>
   </ol>
 
   <div class="warning">
@@ -243,9 +243,18 @@
 </section>
 
 <section>
+  <h2>v3.1.0.58 で増えた機能</h2>
+  <ul>
+    <li>リボンが専用の <strong>「階層化フォーム」</strong> タブになりました (「開発」タブを出さなくても使えます)</li>
+    <li>階層化フォームに <strong>コマンド欄</strong> (find / grep / callers など。イミディエイトからも呼べます)</li>
+    <li><strong>「ツール」</strong> グループ：リボンエディター／名前定義の一覧／数式の流れ／シートの地図 (ミニマップ)／列の番号／イベントのオン・オフ／範囲を画像で保存</li>
+  </ul>
+</section>
+
+<section>
   <h2>使い方</h2>
   <ol>
-    <li>Excel リボンの <strong>「開発」</strong> タブ → <strong>「階層化フォーム」</strong> グループの <strong>「フォームを開く」</strong> ボタンをクリック</li>
+    <li>Excel リボンの <strong>「階層化フォーム」</strong> タブの <strong>「フォームを開く」</strong> ボタンをクリック</li>
     <li>解析画面 (タスクペイン、フローティング表示) が起動</li>
     <li><strong>「読み込み / 更新」</strong> で開いているブックの VBA プロジェクトを解析</li>
     <li>プロジェクト / モジュール / 宣言メンバー / プロシージャ一覧 + 階層ビュー + コードビューが表示される</li>
@@ -281,8 +290,9 @@
   </p>
   <h3>手動更新</h3>
   <p>
-    すぐに最新版を取りたい場合は、Excel リボンの <strong>「開発」</strong> タブ →
-    <strong>「階層化フォーム」</strong> グループの <strong>「更新確認」</strong> ボタンをクリックしてください。
+    すぐに最新版を取りたい場合は、Excel リボンの <strong>「階層化フォーム」</strong> タブの
+    <strong>「更新確認」</strong> ボタンをクリックしてください
+    (v3.1.0.57 までは <strong>「開発」</strong> タブ → <strong>「階層化フォーム」</strong> グループにあります)。
     VSTO インストーラが起動し、新版があれば更新、なければ「既にインストール済み」と表示されます。
     更新後は Excel の再起動が必要です。
   </p>
@@ -337,8 +347,8 @@
   <table>
     <tr><th>症状</th><th>対処</th></tr>
     <tr>
-      <td>「開発」タブに「階層化フォーム」グループが出ない</td>
-      <td>① Excel → オプション → <strong>リボンのユーザー設定</strong> で「開発」タブが有効か確認。<br>
+      <td>リボンに「階層化フォーム」タブが出ない</td>
+      <td>① Excel → オプション → <strong>リボンのユーザー設定</strong> で「階層化フォーム」タブにチェックが入っているか確認 (v3.1.0.57 までは「開発」タブ)。<br>
       ② Excel → オプション → アドイン → 管理: <strong>使用できないアイテム</strong> で <code>IkiKaiso</code> を有効化。<br>
       または管理: <strong>COM アドイン</strong> で <code>IkiKaiso</code> にチェック</td>
     </tr>
