@@ -178,6 +178,37 @@
   footer a:hover {
     text-decoration: underline;
   }
+  .methods-lead { margin: 0 0 16px; }
+  .method {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 0 0 20px;
+  }
+  .method h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .method-ps { background: #eff6ff; border: 2px solid var(--primary); }
+  .method-file { background: #FFF4E5; border: 2px solid #FF9800; }
+  .method-tag {
+    display: inline-block; font-size: 0.8rem; font-weight: 700; color: white;
+    border-radius: 999px; padding: 2px 10px; margin-right: 8px; vertical-align: middle;
+  }
+  .method-ps .method-tag { background: var(--primary); }
+  .method-file .method-tag { background: #FF9800; }
+  .method-file h4 { margin: 18px 0 6px; font-size: 1.02rem; }
+  .cmd {
+    display: flex; gap: 8px; align-items: stretch; margin: 10px 0 12px;
+  }
+  .cmd pre {
+    flex: 1; margin: 0; background: #0f172a; color: #e2e8f0; padding: 12px 14px;
+    border-radius: 8px; overflow-x: auto; font-size: 0.85rem;
+    font-family: "Cascadia Code", "Consolas", monospace; white-space: pre;
+  }
+  .copy-btn {
+    flex: none; background: var(--primary); color: white; border: none; border-radius: 8px;
+    padding: 0 16px; font-weight: 600; cursor: pointer; transition: transform 0.1s, background 0.15s;
+  }
+  .copy-btn:hover { background: var(--primary-hover); }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.done { background: #16a34a; }
 </style>
 </head>
 <body>
@@ -189,57 +220,73 @@
   <span class="version-badge">v<!--ver-->3.1.0.61<!--/ver--></span>
 </header>
 
-<div class="download-section">
-  <a href="setup.exe" class="download-btn" download>setup.exe をダウンロード</a>
-  <p class="download-meta">Windows 10 / 11 + Excel 2016 以降 (32bit / 64bit)</p>
-</div>
+<section id="install">
+  <h2>インストール</h2>
+  <p class="methods-lead">入れ方は 2 通りあります。<strong>どちらか 1 つ</strong>を選んでください。動きは同じです。</p>
 
-<section class="step-cert">
-  <h2>⚠ STEP 1（初回の PC のみ）: 証明書の登録</h2>
-  <p>
-    本アドインは現在 <strong>自己署名証明書</strong> で署名されています。そのため初めて使う PC では、
-    先に証明書を登録しておかないと、インストール時に
-    <code>System.Security.SecurityException</code>（配置マニフェストの証明書が信頼されていません）
-    が出て <strong>インストールできません</strong>。
-  </p>
-  <p>下のバッチをダウンロードしてダブルクリックするだけで、自動で証明書が登録されます（<strong>管理者権限は不要</strong>）。</p>
-  <p>
-    <a href="install_cert.cmd" class="dl-link" download>install_cert.cmd をダウンロード</a>
-  </p>
-  <ol>
-    <li><code>install_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
-    <li>「セキュリティの警告 — 開いているファイル」が出たら <strong>「実行」</strong> をクリック</li>
-    <li>「セキュリティ警告（証明書ストア）」が出たら <strong>「はい」</strong> をクリック</li>
-    <li>黒い画面に <code>Done.</code> と表示されたら登録完了。任意のキーで閉じる</li>
-  </ol>
-  <p class="note">
-    ※ 検証後にこの証明書を削除したい場合は
-    <a href="uninstall_cert.cmd" download>uninstall_cert.cmd</a> をダウンロードして実行してください。<br>
-    ※ 手作業で登録したい場合は <a href="IkiKaiso.cer" download>IkiKaiso.cer</a> をダウンロードし、
-    証明書ウィザードで「現在のユーザー」→「<strong>信頼されたルート証明機関</strong>」と
-    「<strong>信頼された発行元</strong>」の<strong>両方</strong>にインポートしてください。
-  </p>
-</section>
-
-<section>
-  <h2>STEP 2: アドインのインストール</h2>
-  <ol>
-    <li>ページ上部の <strong>「setup.exe をダウンロード」</strong> ボタンをクリック</li>
-    <li>ダウンロードした <code>setup.exe</code> を実行</li>
-    <li>SmartScreen 警告が出たら <strong>「詳細情報」→「実行」</strong> をクリック</li>
-    <li>必須コンポーネント (.NET Framework 4.8 / VSTO Runtime) が未インストールなら自動で導入されます</li>
-    <li>インストール確認ダイアログで <strong>「インストール」</strong> をクリック<br>
-        <span class="note">(STEP 1 で証明書を登録済みなら、これでインストールが完了します)</span></li>
-    <li>Excel を起動 → リボンに <strong>「階層化フォーム」</strong> タブが表示されれば完了
-        <span class="note">(v3.1.0.57 までは「開発」タブの右端の「階層化フォーム」グループでした)</span></li>
-  </ol>
-
-  <div class="warning">
-    <strong>⚠ Excel 信頼設定が必須です</strong>
-    本アドインは VBA プロジェクトを解析するため、Excel 側の信頼設定が必要です。<br>
-    Excel → <strong>ファイル</strong> → <strong>オプション</strong> → <strong>トラスト センター</strong> → <strong>トラスト センターの設定</strong> → <strong>マクロの設定</strong> タブで<br>
-    「<strong>VBA プロジェクト オブジェクト モデルへのアクセスを信頼する</strong>」 にチェックを入れてください。
+  <div class="method method-ps">
+    <h3><span class="method-tag">方法 1</span>PowerShell で 1 行実行して入れる</h3>
+    <p>下の 1 行を PowerShell に貼り付けて Enter を押すだけで、証明書の登録とアドインのインストールをまとめて行います（<strong>管理者権限は不要</strong>）。</p>
+    <ol>
+      <li>Excel を全部閉じる</li>
+      <li>スタートボタンを右クリック →「<strong>ターミナル</strong>」（または「Windows PowerShell」）を開く</li>
+      <li>下の［コピー］を押し、PowerShell に貼り付けて <strong>Enter</strong>
+        <div class="cmd"><pre id="cmd-install">$f="$env:TEMP\kaiso-install.ps1"; irm https://yujifukami.github.io/IKI-Kaiso-VSTO/install.ps1 -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f</pre><button class="copy-btn" data-target="cmd-install">コピー</button></div>
+      </li>
+      <li>「セキュリティ警告（この証明書をインストールしますか?）」が出たら <strong>「はい」</strong>（初めての PC だけ）</li>
+      <li>「VBA プロジェクト オブジェクト モデルへのアクセスを信頼する」を入れるか聞かれたら <strong>Y</strong> → Enter</li>
+      <li>「入れ終わりました」と出たら完了。Excel を開くと、リボンに <strong>「階層化」</strong> タブが出ます</li>
+    </ol>
+    <p class="note">
+      ※ 実行する中身は <a href="install.ps1" target="_blank">install.ps1</a> で確かめられます（証明書を「現在のユーザー」に登録し、Office 付属の VSTOInstaller.exe でアドインを入れるだけです）。<br>
+      ※ 会社の PC などで PowerShell の実行が止められる場合や、.NET Framework 4.8・VSTO Runtime が無い PC では、下の<strong>方法 2</strong>を使ってください。
+    </p>
   </div>
+
+  <div class="method method-file">
+    <h3><span class="method-tag">方法 2</span>ファイルをダウンロードして入れる</h3>
+    <p>証明書のバッチと setup.exe をダウンロードして、順に実行します。</p>
+
+    <h4>STEP 1（初回の PC のみ）: 証明書の登録</h4>
+    <p>
+      本アドインは現在 <strong>自己署名証明書</strong> で署名されています。そのため初めて使う PC では、
+      先に証明書を登録しておかないと、インストール時に
+      <code>System.Security.SecurityException</code>（配置マニフェストの証明書が信頼されていません）
+      が出て <strong>インストールできません</strong>。
+    </p>
+    <p><a href="install_cert.cmd" class="dl-link" download>install_cert.cmd をダウンロード</a></p>
+    <ol>
+      <li><code>install_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
+      <li>「セキュリティの警告 — 開いているファイル」が出たら <strong>「実行」</strong> をクリック</li>
+      <li>「セキュリティ警告（証明書ストア）」が出たら <strong>「はい」</strong> をクリック</li>
+      <li>黒い画面に <code>Done.</code> と表示されたら登録完了。任意のキーで閉じる</li>
+    </ol>
+    <p class="note">
+      ※ 手作業で登録したい場合は <a href="IkiKaiso.cer" download>IkiKaiso.cer</a> をダウンロードし、
+      証明書ウィザードで「現在のユーザー」→「<strong>信頼されたルート証明機関</strong>」と
+      「<strong>信頼された発行元</strong>」の<strong>両方</strong>にインポートしてください。
+    </p>
+
+    <h4>STEP 2: アドインのインストール</h4>
+    <p><a href="setup.exe" class="download-btn" download>setup.exe をダウンロード</a></p>
+    <ol>
+      <li>上の <strong>「setup.exe をダウンロード」</strong> ボタンをクリック</li>
+      <li>ダウンロードした <code>setup.exe</code> を実行</li>
+      <li>SmartScreen 警告が出たら <strong>「詳細情報」→「実行」</strong> をクリック</li>
+      <li>必須コンポーネント (.NET Framework 4.8 / VSTO Runtime) が未インストールなら自動で導入されます</li>
+      <li>インストール確認ダイアログで <strong>「インストール」</strong> をクリック<br>
+          <span class="note">(STEP 1 で証明書を登録済みなら、これでインストールが完了します)</span></li>
+      <li>Excel を起動 → リボンに <strong>「階層化」</strong> タブが表示されれば完了</li>
+    </ol>
+
+    <div class="warning">
+      <strong>⚠ Excel 信頼設定が必須です</strong>
+      本アドインは VBA プロジェクトを解析するため、Excel 側の信頼設定が必要です。<br>
+      Excel → <strong>ファイル</strong> → <strong>オプション</strong> → <strong>トラスト センター</strong> → <strong>トラスト センターの設定</strong> → <strong>マクロの設定</strong> タブで<br>
+      「<strong>VBA プロジェクト オブジェクト モデルへのアクセスを信頼する</strong>」 にチェックを入れてください。
+    </div>
+  </div>
+  <p class="download-meta">動作環境: Windows 10 / 11 + Excel 2016 以降 (32bit / 64bit)</p>
 </section>
 
 <section>
@@ -254,7 +301,7 @@
 <section>
   <h2>使い方</h2>
   <ol>
-    <li>Excel リボンの <strong>「階層化フォーム」</strong> タブの <strong>「フォームを開く」</strong> ボタンをクリック</li>
+    <li>Excel リボンの <strong>「階層化」</strong> タブの <strong>「フォームを開く」</strong> ボタンをクリック</li>
     <li>解析画面 (タスクペイン、フローティング表示) が起動</li>
     <li><strong>「読み込み / 更新」</strong> で開いているブックの VBA プロジェクトを解析</li>
     <li>プロジェクト / モジュール / 宣言メンバー / プロシージャ一覧 + 階層ビュー + コードビューが表示される</li>
@@ -290,7 +337,7 @@
   </p>
   <h3>手動更新</h3>
   <p>
-    すぐに最新版を取りたい場合は、Excel リボンの <strong>「階層化フォーム」</strong> タブの
+    すぐに最新版を取りたい場合は、Excel リボンの <strong>「階層化」</strong> タブの
     <strong>「更新確認」</strong> ボタンをクリックしてください
     (v3.1.0.57 までは <strong>「開発」</strong> タブ → <strong>「階層化フォーム」</strong> グループにあります)。
     VSTO インストーラが起動し、新版があれば更新、なければ「既にインストール済み」と表示されます。
@@ -298,48 +345,66 @@
   </p>
 </section>
 
-<section>
+<section id="uninstall">
   <h2>アンインストール</h2>
+  <p class="methods-lead">外し方も 2 通りあります。<strong>どちらか 1 つ</strong>を選んでください（入れたときと違う方法でもかまいません）。</p>
 
-  <h3>① アドイン本体の削除</h3>
-  <p>
-    Windows の <strong>設定 → アプリ → インストールされているアプリ</strong> で
-    「<strong>階層化フォーム (Kaiso)</strong>」を検索し、<strong>…</strong>（三点メニュー）→ <strong>アンインストール</strong> を選択してください。
-    複数エントリが表示される場合は全て削除してください（インストール元の異なるエントリが残っていると、再インストール時に衝突します）。
-  </p>
+  <div class="method method-ps">
+    <h3><span class="method-tag">方法 1</span>PowerShell で 1 行実行して外す</h3>
+    <ol>
+      <li>Excel を全部閉じる</li>
+      <li>スタートボタンを右クリック →「<strong>ターミナル</strong>」（または「Windows PowerShell」）を開く</li>
+      <li>下の［コピー］を押し、PowerShell に貼り付けて <strong>Enter</strong>
+        <div class="cmd"><pre id="cmd-uninstall">$f="$env:TEMP\kaiso-uninstall.ps1"; irm https://yujifukami.github.io/IKI-Kaiso-VSTO/uninstall.ps1 -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f</pre><button class="copy-btn" data-target="cmd-uninstall">コピー</button></div>
+      </li>
+      <li>証明書も外すか聞かれたら、外すなら <strong>Y</strong>、残すなら <strong>N</strong> → Enter（外すときは「削除しますか?」に <strong>「はい」</strong>）</li>
+      <li>「外し終わりました」と出たら完了</li>
+    </ol>
+    <p class="note">※ 実行する中身は <a href="uninstall.ps1" target="_blank">uninstall.ps1</a> で確かめられます。Excel の信頼設定と、設定ファイル（%LOCALAPPDATA%\Kaiso）はそのまま残します。</p>
+  </div>
 
-  <p style="text-align:center; margin:18px 0;">
-    <img src="説明画像/アンインストール手順.jpg" alt="アンインストール手順の画面イメージ"
-         style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:8px;">
-  </p>
+  <div class="method method-file">
+    <h3><span class="method-tag">方法 2</span>Windows の設定とファイルで外す</h3>
+    <h4>① アドイン本体の削除</h4>
+    <p>
+      Windows の <strong>設定 → アプリ → インストールされているアプリ</strong> で
+      「<strong>階層化フォーム (Kaiso)</strong>」を検索し、<strong>…</strong>（三点メニュー）→ <strong>アンインストール</strong> を選択してください。
+      複数エントリが表示される場合は全て削除してください（インストール元の異なるエントリが残っていると、再インストール時に衝突します）。
+    </p>
 
-  <h3>② 証明書の削除 (任意)</h3>
-  <p>
-    STEP 1 で登録した自己署名証明書も削除したい場合は、次のいずれかの方法で削除します。
-    アドインを再インストールする予定があるなら、証明書は残しておいて構いません。
-  </p>
+    <p style="text-align:center; margin:18px 0;">
+      <img src="説明画像/アンインストール手順.jpg" alt="アンインストール手順の画面イメージ"
+           style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:8px;">
+    </p>
 
-  <p><strong>方法 A: バッチで自動削除 (推奨)</strong></p>
-  <p>
-    <a href="uninstall_cert.cmd" class="dl-link" download>uninstall_cert.cmd をダウンロード</a>
-  </p>
-  <ol>
-    <li><code>uninstall_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
-    <li>「セキュリティの警告」が出たら <strong>「実行」</strong> をクリック</li>
-    <li>黒い画面に <code>Done.</code> と表示されたら削除完了</li>
-  </ol>
+    <h4>② 証明書の削除 (任意)</h4>
+    <p>
+      インストールのときに登録した自己署名証明書も削除したい場合は、次のいずれかの方法で削除します。
+      アドインを再インストールする予定があるなら、証明書は残しておいて構いません。
+    </p>
 
-  <p><strong>方法 B: 手作業で削除</strong></p>
-  <ol>
-    <li><strong>Win + R</strong> キーを押し、<code>certmgr.msc</code> と入力して <strong>OK</strong></li>
-    <li>左ペインの <strong>「信頼されたルート証明機関」 → 「証明書」</strong> を開く</li>
-    <li>右ペインから <strong>「IkiKaiso」</strong> (発行先 / 発行者ともに IkiKaiso) を探して右クリック → <strong>「削除」</strong></li>
-    <li>同じく <strong>「信頼された発行元」 → 「証明書」</strong> の中の <strong>「IkiKaiso」</strong> も削除</li>
-    <li>certmgr.msc を閉じて完了</li>
-  </ol>
-  <p class="note">
-    ※ どちらの方法でも管理者権限は不要です（現在のユーザーストアからの削除のため）。
-  </p>
+    <p><strong>方法 A: バッチで自動削除 (推奨)</strong></p>
+    <p>
+      <a href="uninstall_cert.cmd" class="dl-link" download>uninstall_cert.cmd をダウンロード</a>
+    </p>
+    <ol>
+      <li><code>uninstall_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
+      <li>「セキュリティの警告」が出たら <strong>「実行」</strong> をクリック</li>
+      <li>黒い画面に <code>Done.</code> と表示されたら削除完了</li>
+    </ol>
+
+    <p><strong>方法 B: 手作業で削除</strong></p>
+    <ol>
+      <li><strong>Win + R</strong> キーを押し、<code>certmgr.msc</code> と入力して <strong>OK</strong></li>
+      <li>左ペインの <strong>「信頼されたルート証明機関」 → 「証明書」</strong> を開く</li>
+      <li>右ペインから <strong>「IkiKaiso」</strong> (発行先 / 発行者ともに IkiKaiso) を探して右クリック → <strong>「削除」</strong></li>
+      <li>同じく <strong>「信頼された発行元」 → 「証明書」</strong> の中の <strong>「IkiKaiso」</strong> も削除</li>
+      <li>certmgr.msc を閉じて完了</li>
+    </ol>
+    <p class="note">
+      ※ どちらの方法でも管理者権限は不要です（現在のユーザーストアからの削除のため）。
+    </p>
+  </div>
 </section>
 
 <section>
@@ -347,8 +412,8 @@
   <table>
     <tr><th>症状</th><th>対処</th></tr>
     <tr>
-      <td>リボンに「階層化フォーム」タブが出ない</td>
-      <td>① Excel → オプション → <strong>リボンのユーザー設定</strong> で「階層化フォーム」タブにチェックが入っているか確認 (v3.1.0.57 までは「開発」タブ)。<br>
+      <td>リボンに「階層化」タブが出ない</td>
+      <td>① Excel → オプション → <strong>リボンのユーザー設定</strong> で「階層化」タブにチェックが入っているか確認 (v3.1.0.57 までは「開発」タブ)。<br>
       ② Excel → オプション → アドイン → 管理: <strong>使用できないアイテム</strong> で <code>IkiKaiso</code> を有効化。<br>
       または管理: <strong>COM アドイン</strong> で <code>IkiKaiso</code> にチェック</td>
     </tr>
@@ -379,5 +444,16 @@
 </footer>
 
 </div>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.target).textContent;
+    navigator.clipboard.writeText(t).then(function () {
+      b.textContent = 'コピーしました'; b.classList.add('done');
+      setTimeout(function () { b.textContent = 'コピー'; b.classList.remove('done'); }, 1800);
+    });
+  });
+});
+</script>
 </body>
 </html>
