@@ -36,6 +36,10 @@
   .note { color: var(--muted); font-size: 0.9rem; }
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
   @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
+  .status { background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 12px 16px; margin: 0 0 20px; font-size: 0.92rem; }
+  .status p { margin: 4px 0; } .status ul { margin: 2px 0 6px; padding-left: 1.4em; }
+  .untested { display: block; font-size: 0.78rem; font-weight: 400; margin-top: 4px; background: rgba(255,255,255,0.25); border-radius: 6px; padding: 1px 6px; }
+  .shot-img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: 10px auto; }
 </style>
 </head>
 <!-- DNA 版を出す・出さないの切り替えは、ここの data-dna だけ ("on" で出す、"off" で隠す)。2026-12-23 -->
@@ -61,6 +65,19 @@
     <span class="ver">v<!--dnaver-->3.1.0.64<!--/dnaver--></span>
   </a>
 </div>
+
+<!-- dna-status: 動作確認の状況。確かめが済んだら、この枠だけを「確認済み」に書き換える (dna/index.html にも同じ枠あり) -->
+<div class="status dna-only">
+  <strong>動作確認の状況（2026年12月23日 時点）</strong>
+  <p>確かめた環境：Windows 11、64 ビットの Excel（Microsoft 365）、VSTO 版と一緒に入れた状態</p>
+  <p>まだ確かめていない環境：</p>
+  <ul>
+    <li>VSTO 版を入れていない PC</li>
+    <li>32 ビットの Excel</li>
+  </ul>
+  <p>これらの環境での動作は保証していません。うまく動かないときは、お手数ですが<a href="https://softex-celware-tech-blog.vercel.app/tools/kaiso">使い方ページ</a>のお問い合わせからご報告ください。いただいた報告をもとに直します。確かめが済んだら、この案内を書き直します。</p>
+</div>
+<!-- /dna-status -->
 
 <section class="dna-only">
   <h2>2 つの版の違い</h2>
