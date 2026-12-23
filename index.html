@@ -3,457 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>階層化フォーム (Kaiso) - Excel VSTO アドイン</title>
+<title>階層化フォーム (Kaiso) - Excel アドイン</title>
+<!--chooser-->
 <style>
-  :root {
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --warning-bg: #fef3c7;
-    --warning-border: #fbbf24;
-    --warning-text: #78350f;
-    --code-bg: #f1f5f9;
-  }
+  :root { --vsto: #2563eb; --dna: #16a34a; --bg: #f8fafc; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
   * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-  }
-  .container {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 48px 24px 64px;
-  }
-  header {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  h1 {
-    font-size: 2.4rem;
-    margin: 0 0 8px;
-    color: var(--text);
-    letter-spacing: -0.02em;
-  }
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    margin: 0;
-  }
-  .version-badge {
-    display: inline-block;
-    background: var(--primary);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-top: 12px;
-  }
-  .download-section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px 32px;
-    text-align: center;
-    margin-bottom: 32px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .download-btn {
-    display: inline-block;
-    background: var(--primary);
-    color: white;
-    padding: 16px 48px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 1.1rem;
-    font-weight: 600;
-    transition: background 0.15s;
-    border: none;
-    cursor: pointer;
-  }
-  .download-btn:hover {
-    background: var(--primary-hover);
-  }
-  .download-meta {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-top: 12px;
-  }
-  section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px 32px;
-    margin-bottom: 20px;
-  }
-  h2 {
-    font-size: 1.4rem;
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--border);
-  }
-  h3 {
-    font-size: 1.1rem;
-    margin: 24px 0 8px;
-  }
-  ol, ul {
-    padding-left: 1.5em;
-  }
-  li {
-    margin-bottom: 6px;
-  }
-  .warning {
-    background: var(--warning-bg);
-    border-left: 4px solid var(--warning-border);
-    color: var(--warning-text);
-    padding: 14px 18px;
-    border-radius: 6px;
-    margin: 16px 0;
-    font-size: 0.95rem;
-  }
-  .warning strong {
-    display: block;
-    margin-bottom: 4px;
-  }
-  .step-cert {
-    background: #FFF4E5;
-    border: 2px solid #FF9800;
-  }
-  .step-cert h2 { border-bottom-color: #FFCC80; }
-  .dl-link {
-    display: inline-block;
-    background: #FF9800;
-    color: white;
-    padding: 10px 24px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    margin: 6px 0;
-  }
-  .dl-link:hover { background: #F57C00; }
-  .note {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-  code {
-    background: var(--code-bg);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.9em;
-    font-family: "Cascadia Code", "Consolas", monospace;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 0.95rem;
-  }
-  th, td {
-    text-align: left;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    background: var(--code-bg);
-    font-weight: 600;
-  }
-  footer {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 48px;
-  }
-  footer a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-  footer a:hover {
-    text-decoration: underline;
-  }
-  .methods-lead { margin: 0 0 16px; }
-  .method {
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin: 0 0 20px;
-  }
-  .method h3 { margin: 0 0 10px; font-size: 1.2rem; }
-  .method-ps { background: #eff6ff; border: 2px solid var(--primary); }
-  .method-file { background: #FFF4E5; border: 2px solid #FF9800; }
-  .method-tag {
-    display: inline-block; font-size: 0.8rem; font-weight: 700; color: white;
-    border-radius: 999px; padding: 2px 10px; margin-right: 8px; vertical-align: middle;
-  }
-  .method-ps .method-tag { background: var(--primary); }
-  .method-file .method-tag { background: #FF9800; }
-  .method-file h4 { margin: 18px 0 6px; font-size: 1.02rem; }
-  .cmd {
-    display: flex; gap: 8px; align-items: stretch; margin: 10px 0 12px;
-  }
-  .cmd pre {
-    flex: 1; margin: 0; background: #0f172a; color: #e2e8f0; padding: 12px 14px;
-    border-radius: 8px; overflow-x: auto; font-size: 0.85rem;
-    font-family: "Cascadia Code", "Consolas", monospace; white-space: pre;
-  }
-  .copy-btn {
-    flex: none; background: var(--primary); color: white; border: none; border-radius: 8px;
-    padding: 0 16px; font-weight: 600; cursor: pointer; transition: transform 0.1s, background 0.15s;
-  }
-  .copy-btn:hover { background: var(--primary-hover); }
-  .copy-btn:active { transform: scale(0.95); }
-  .copy-btn.done { background: #16a34a; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+         margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); margin: 0; }
+  .notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 16px; margin: 0 0 28px; font-size: 0.95rem; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+  body[data-dna="off"] .choices { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  body[data-dna="off"] .dna-only { display: none !important; }
+  .choice { display: block; text-decoration: none; color: #fff; border-radius: 14px; padding: 22px 20px; text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.1s, filter 0.15s; }
+  .choice:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .choice-vsto { background: var(--vsto); }
+  .choice-dna { background: var(--dna); }
+  .choice .main { display: block; font-size: 1.25rem; font-weight: 700; }
+  .choice .sub { display: block; font-size: 0.9rem; opacity: 0.92; margin-top: 4px; }
+  .choice .ver { display: block; font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  .tag { display: inline-block; padding: 0 8px; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 700; }
+  .tag-vsto { background: var(--vsto); } .tag-dna { background: var(--dna); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+  @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
+<!-- DNA 版を出す・出さないの切り替えは、ここの data-dna だけ ("on" で出す、"off" で隠す)。2026-12-23 -->
+<body data-dna="on">
 <div class="container">
 
 <header>
   <h1>階層化フォーム (Kaiso)</h1>
-  <p class="subtitle">Excel VBA プロジェクトを解析し、プロシージャ・宣言メンバーの階層・参照関係を可視化する VSTO アドイン</p>
-  <span class="version-badge">v<!--ver-->3.1.0.64<!--/ver--></span>
+  <p class="subtitle">Excel VBA プロジェクトを解析し、プロシージャ・宣言メンバーの階層・参照関係を見える化する Excel アドイン</p>
 </header>
 
-<section id="install">
-  <h2>インストール</h2>
-  <p class="methods-lead">入れ方は 2 通りあります。<strong>どちらか 1 つ</strong>を選んでください。動きは同じです。</p>
+<p class="notice">いま VSTO 版を使っている方は、何もしなくて大丈夫です。これまでどおり自動で更新されます。</p>
 
-  <div class="method method-ps">
-    <h3><span class="method-tag">方法 1</span>PowerShell で 1 行実行して入れる</h3>
-    <p>下の 1 行を PowerShell に貼り付けて Enter を押すだけで、証明書の登録とアドインのインストールをまとめて行います（<strong>管理者権限は不要</strong>）。</p>
-    <ol>
-      <li>Excel を全部閉じる</li>
-      <li>スタートボタンを右クリック →「<strong>ターミナル</strong>」（または「Windows PowerShell」）を開く</li>
-      <li>下の［コピー］を押し、PowerShell に貼り付けて <strong>Enter</strong>
-        <div class="cmd"><pre id="cmd-install">$f="$env:TEMP\kaiso-install.ps1"; irm https://yujifukami.github.io/IKI-Kaiso-VSTO/install.ps1 -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f</pre><button class="copy-btn" data-target="cmd-install">コピー</button></div>
-      </li>
-      <li>「セキュリティ警告（この証明書をインストールしますか?）」が出たら <strong>「はい」</strong>（初めての PC だけ）</li>
-      <li>「VBA プロジェクト オブジェクト モデルへのアクセスを信頼する」を入れるか聞かれたら <strong>Y</strong> → Enter</li>
-      <li>「入れ終わりました」と出たら完了。Excel を開くと、リボンに <strong>「階層化」</strong> タブが出ます</li>
-    </ol>
-    <p class="note">
-      ※ 実行する中身は <a href="install.ps1" target="_blank">install.ps1</a> で確かめられます（証明書を「現在のユーザー」に登録し、Office 付属の VSTOInstaller.exe でアドインを入れるだけです）。<br>
-      ※ 会社の PC などで PowerShell の実行が止められる場合や、.NET Framework 4.8・VSTO Runtime が無い PC では、下の<strong>方法 2</strong>を使ってください。
-    </p>
-  </div>
+<div class="choices">
+  <a class="choice choice-vsto" href="vsto/">
+    <span class="main">VSTO 版をダウンロード</span>
+    <span class="sub">インストールして使う・自動で更新</span>
+    <span class="ver">v<!--ver-->3.1.0.64<!--/ver--></span>
+  </a>
+  <a class="choice choice-dna dna-only" href="dna/">
+    <span class="main">Excel-DNA 版をダウンロード</span>
+    <span class="sub">ファイル1つで使う・インストール不要</span>
+    <span class="ver">v<!--dnaver-->3.1.0.64<!--/dnaver--></span>
+  </a>
+</div>
 
-  <div class="method method-file">
-    <h3><span class="method-tag">方法 2</span>ファイルをダウンロードして入れる</h3>
-    <p>証明書のバッチと setup.exe をダウンロードして、順に実行します。</p>
-
-    <h4>STEP 1（初回の PC のみ）: 証明書の登録</h4>
-    <p>
-      本アドインは現在 <strong>自己署名証明書</strong> で署名されています。そのため初めて使う PC では、
-      先に証明書を登録しておかないと、インストール時に
-      <code>System.Security.SecurityException</code>（配置マニフェストの証明書が信頼されていません）
-      が出て <strong>インストールできません</strong>。
-    </p>
-    <p><a href="install_cert.cmd" class="dl-link" download>install_cert.cmd をダウンロード</a></p>
-    <ol>
-      <li><code>install_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
-      <li>「セキュリティの警告 — 開いているファイル」が出たら <strong>「実行」</strong> をクリック</li>
-      <li>「セキュリティ警告（証明書ストア）」が出たら <strong>「はい」</strong> をクリック</li>
-      <li>黒い画面に <code>Done.</code> と表示されたら登録完了。任意のキーで閉じる</li>
-    </ol>
-    <p class="note">
-      ※ 手作業で登録したい場合は <a href="IkiKaiso.cer" download>IkiKaiso.cer</a> をダウンロードし、
-      証明書ウィザードで「現在のユーザー」→「<strong>信頼されたルート証明機関</strong>」と
-      「<strong>信頼された発行元</strong>」の<strong>両方</strong>にインポートしてください。
-    </p>
-
-    <h4>STEP 2: アドインのインストール</h4>
-    <p><a href="setup.exe" class="download-btn" download>setup.exe をダウンロード</a></p>
-    <ol>
-      <li>上の <strong>「setup.exe をダウンロード」</strong> ボタンをクリック</li>
-      <li>ダウンロードした <code>setup.exe</code> を実行</li>
-      <li>SmartScreen 警告が出たら <strong>「詳細情報」→「実行」</strong> をクリック</li>
-      <li>必須コンポーネント (.NET Framework 4.8 / VSTO Runtime) が未インストールなら自動で導入されます</li>
-      <li>インストール確認ダイアログで <strong>「インストール」</strong> をクリック<br>
-          <span class="note">(STEP 1 で証明書を登録済みなら、これでインストールが完了します)</span></li>
-      <li>Excel を起動 → リボンに <strong>「階層化」</strong> タブが表示されれば完了</li>
-    </ol>
-
-    <div class="warning">
-      <strong>⚠ Excel 信頼設定が必須です</strong>
-      本アドインは VBA プロジェクトを解析するため、Excel 側の信頼設定が必要です。<br>
-      Excel → <strong>ファイル</strong> → <strong>オプション</strong> → <strong>トラスト センター</strong> → <strong>トラスト センターの設定</strong> → <strong>マクロの設定</strong> タブで<br>
-      「<strong>VBA プロジェクト オブジェクト モデルへのアクセスを信頼する</strong>」 にチェックを入れてください。
-    </div>
-  </div>
-  <p class="download-meta">動作環境: Windows 10 / 11 + Excel 2016 以降 (32bit / 64bit)</p>
-</section>
-
-<section>
-  <h2>v3.1.0.58 で増えた機能</h2>
-  <ul>
-    <li>リボンが専用の <strong>「階層化フォーム」</strong> タブになりました (「開発」タブを出さなくても使えます)</li>
-    <li>階層化フォームに <strong>コマンド欄</strong> (find / grep / callers など。イミディエイトからも呼べます)</li>
-    <li><strong>「ツール」</strong> グループ：リボンエディター／名前定義の一覧／数式の流れ／シートの地図 (ミニマップ)／列の番号／イベントのオン・オフ／範囲を画像で保存</li>
-  </ul>
+<section class="dna-only">
+  <h2>2 つの版の違い</h2>
+  <p>できることは同じです。入れ方と更新のしかたが違います。迷ったら <span class="tag tag-vsto">VSTO</span> 版を選んでください。</p>
+  <table>
+    <tr><th></th><th><span class="tag tag-vsto">VSTO</span> 版</th><th><span class="tag tag-dna">DNA</span> 版</th></tr>
+    <tr><td>入れ方</td><td>インストールする（PowerShell で 1 行、または setup.exe）</td><td>ファイル（.xll）を 1 つ置いて、Excel のアドインに登録する</td></tr>
+    <tr><td>更新</td><td>Excel を開くと自動で更新</td><td>新しいファイルに置き換える（［更新確認］でこのページが開きます）</td></tr>
+    <tr><td>証明書の登録</td><td>初めての PC で 1 回要る</td><td>要らない</td></tr>
+    <tr><td>VSTO Runtime</td><td>要る（無ければ自動で入る）</td><td>要らない</td></tr>
+    <tr><td>リボンのタブ</td><td>「階層化」</td><td>「階層化 DNA」</td></tr>
+    <tr><td>VBA から呼ぶ名前</td><td><code>IkiKaiso</code></td><td><code>IkiKaisoDna</code></td></tr>
+    <tr><td>向いている人</td><td>ふつうに使う方</td><td>会社の PC でインストールができない方、ファイルだけで持ち運びたい方</td></tr>
+  </table>
+  <p class="note">※ 両方入れても動きます。そのときは、キーの割り当て（コマンド呼び出し・しおり・セルのスライド）は VSTO 版が使います。</p>
 </section>
 
 <section>
   <h2>使い方</h2>
-  <ol>
-    <li>Excel リボンの <strong>「階層化」</strong> タブの <strong>「フォームを開く」</strong> ボタンをクリック</li>
-    <li>解析画面 (タスクペイン、フローティング表示) が起動</li>
-    <li><strong>「読み込み / 更新」</strong> で開いているブックの VBA プロジェクトを解析</li>
-    <li>プロジェクト / モジュール / 宣言メンバー / プロシージャ一覧 + 階層ビュー + コードビューが表示される</li>
-  </ol>
-
-  <h3>主な機能</h3>
-  <ul>
-    <li>プロシージャ・宣言メンバーの参照関係を階層ビューで可視化</li>
-    <li>外部参照プロシージャ・宣言メンバーの一括コピー (参照解除支援)</li>
-    <li>VBE エディタへのジャンプ (TreeView ダブルクリック)</li>
-    <li>コード検索 + ハイライト表示</li>
-    <li>IDE 風レイアウト (ペイン分離 / フローティング / レイアウト保存)</li>
-  </ul>
-</section>
-
-<section>
-  <h2>動作要件</h2>
-  <table>
-    <tr><th>項目</th><th>要件</th></tr>
-    <tr><td>OS</td><td>Windows 10 / 11</td></tr>
-    <tr><td>Excel</td><td>2016 以降 (Office 365 含む) — 32bit / 64bit いずれも可</td></tr>
-    <tr><td>.NET Framework</td><td>4.8 (Windows 10 1903+ / Windows 11 は標準搭載)</td></tr>
-    <tr><td>VSTO Runtime</td><td>Visual Studio 2010 Tools for Office Runtime (未導入時は setup.exe が自動インストール)</td></tr>
-  </table>
-</section>
-
-<section>
-  <h2>更新</h2>
-  <h3>自動更新</h3>
-  <p>
-    新バージョンがリリースされると、<strong>Excel 起動のたびに</strong>更新ダイアログが表示されます。
-    「OK」を押すと更新が適用されます。
-  </p>
-  <h3>手動更新</h3>
-  <p>
-    すぐに最新版を取りたい場合は、Excel リボンの <strong>「階層化」</strong> タブの
-    <strong>「更新確認」</strong> ボタンをクリックしてください
-    (v3.1.0.57 までは <strong>「開発」</strong> タブ → <strong>「階層化フォーム」</strong> グループにあります)。
-    VSTO インストーラが起動し、新版があれば更新、なければ「既にインストール済み」と表示されます。
-    更新後は Excel の再起動が必要です。
-  </p>
-</section>
-
-<section id="uninstall">
-  <h2>アンインストール</h2>
-  <p class="methods-lead">外し方も 2 通りあります。<strong>どちらか 1 つ</strong>を選んでください（入れたときと違う方法でもかまいません）。</p>
-
-  <div class="method method-ps">
-    <h3><span class="method-tag">方法 1</span>PowerShell で 1 行実行して外す</h3>
-    <ol>
-      <li>Excel を全部閉じる</li>
-      <li>スタートボタンを右クリック →「<strong>ターミナル</strong>」（または「Windows PowerShell」）を開く</li>
-      <li>下の［コピー］を押し、PowerShell に貼り付けて <strong>Enter</strong>
-        <div class="cmd"><pre id="cmd-uninstall">$f="$env:TEMP\kaiso-uninstall.ps1"; irm https://yujifukami.github.io/IKI-Kaiso-VSTO/uninstall.ps1 -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f</pre><button class="copy-btn" data-target="cmd-uninstall">コピー</button></div>
-      </li>
-      <li>証明書も外すか聞かれたら、外すなら <strong>Y</strong>、残すなら <strong>N</strong> → Enter（外すときは「削除しますか?」に <strong>「はい」</strong>）</li>
-      <li>「外し終わりました」と出たら完了</li>
-    </ol>
-    <p class="note">※ 実行する中身は <a href="uninstall.ps1" target="_blank">uninstall.ps1</a> で確かめられます。Excel の信頼設定と、設定ファイル（%LOCALAPPDATA%\Kaiso）はそのまま残します。</p>
-  </div>
-
-  <div class="method method-file">
-    <h3><span class="method-tag">方法 2</span>Windows の設定とファイルで外す</h3>
-    <h4>① アドイン本体の削除</h4>
-    <p>
-      Windows の <strong>設定 → アプリ → インストールされているアプリ</strong> で
-      「<strong>階層化フォーム (Kaiso)</strong>」を検索し、<strong>…</strong>（三点メニュー）→ <strong>アンインストール</strong> を選択してください。
-      複数エントリが表示される場合は全て削除してください（インストール元の異なるエントリが残っていると、再インストール時に衝突します）。
-    </p>
-
-    <p style="text-align:center; margin:18px 0;">
-      <img src="説明画像/アンインストール手順.jpg" alt="アンインストール手順の画面イメージ"
-           style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:8px;">
-    </p>
-
-    <h4>② 証明書の削除 (任意)</h4>
-    <p>
-      インストールのときに登録した自己署名証明書も削除したい場合は、次のいずれかの方法で削除します。
-      アドインを再インストールする予定があるなら、証明書は残しておいて構いません。
-    </p>
-
-    <p><strong>方法 A: バッチで自動削除 (推奨)</strong></p>
-    <p>
-      <a href="uninstall_cert.cmd" class="dl-link" download>uninstall_cert.cmd をダウンロード</a>
-    </p>
-    <ol>
-      <li><code>uninstall_cert.cmd</code> をダウンロード → <strong>ダブルクリック</strong>で実行</li>
-      <li>「セキュリティの警告」が出たら <strong>「実行」</strong> をクリック</li>
-      <li>黒い画面に <code>Done.</code> と表示されたら削除完了</li>
-    </ol>
-
-    <p><strong>方法 B: 手作業で削除</strong></p>
-    <ol>
-      <li><strong>Win + R</strong> キーを押し、<code>certmgr.msc</code> と入力して <strong>OK</strong></li>
-      <li>左ペインの <strong>「信頼されたルート証明機関」 → 「証明書」</strong> を開く</li>
-      <li>右ペインから <strong>「IkiKaiso」</strong> (発行先 / 発行者ともに IkiKaiso) を探して右クリック → <strong>「削除」</strong></li>
-      <li>同じく <strong>「信頼された発行元」 → 「証明書」</strong> の中の <strong>「IkiKaiso」</strong> も削除</li>
-      <li>certmgr.msc を閉じて完了</li>
-    </ol>
-    <p class="note">
-      ※ どちらの方法でも管理者権限は不要です（現在のユーザーストアからの削除のため）。
-    </p>
-  </div>
-</section>
-
-<section>
-  <h2>トラブルシュート</h2>
-  <table>
-    <tr><th>症状</th><th>対処</th></tr>
-    <tr>
-      <td>リボンに「階層化」タブが出ない</td>
-      <td>① Excel → オプション → <strong>リボンのユーザー設定</strong> で「階層化」タブにチェックが入っているか確認 (v3.1.0.57 までは「開発」タブ)。<br>
-      ② Excel → オプション → アドイン → 管理: <strong>使用できないアイテム</strong> で <code>IkiKaiso</code> を有効化。<br>
-      または管理: <strong>COM アドイン</strong> で <code>IkiKaiso</code> にチェック</td>
-    </tr>
-    <tr>
-      <td>「VBA プロジェクトモデルへのアクセスは信頼されていません」エラー</td>
-      <td>上記の Excel 信頼設定が未設定。設定後 Excel 再起動</td>
-    </tr>
-    <tr>
-      <td>「発行元を確認できません」警告</td>
-      <td>自己署名証明書のため正常。「インストール」で進めて OK</td>
-    </tr>
-    <tr>
-      <td>SmartScreen 警告</td>
-      <td>「詳細情報」→「実行」で進めて OK</td>
-    </tr>
-    <tr>
-      <td>自動更新が来ない</td>
-      <td>Excel を再起動 / リボンの「更新確認」ボタンで手動チェック / 本ページにアクセス可能なネットワーク環境か確認</td>
-    </tr>
-  </table>
+  <p>機能の説明は、使い方のページにまとめています。<br>
+  <a href="https://softex-celware-tech-blog.vercel.app/tools/kaiso">使い方のページを開く</a></p>
 </section>
 
 <footer>
-  <p>
-    Copyright © Softex Celware 2026<br>
-    <a href="https://github.com/YujiFukami/IKI-Kaiso-VSTO">GitHub リポジトリ</a>
-  </p>
+  <p>Copyright © Softex Celware 2026<br>
+  <a href="https://github.com/YujiFukami/IKI-Kaiso-VSTO">GitHub リポジトリ</a></p>
 </footer>
 
 </div>
-<script>
-document.querySelectorAll('.copy-btn').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var t = document.getElementById(b.dataset.target).textContent;
-    navigator.clipboard.writeText(t).then(function () {
-      b.textContent = 'コピーしました'; b.classList.add('done');
-      setTimeout(function () { b.textContent = 'コピー'; b.classList.remove('done'); }, 1800);
-    });
-  });
-});
-</script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-DNA 版 - 階層化フォーム (Kaiso)</title>
+<style>
+  :root { --vsto: #2563eb; --dna: #16a34a; --bg: #f8fafc; --card: #fff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+         margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); margin: 0; }
+  .notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 16px; margin: 0 0 28px; font-size: 0.95rem; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+  body[data-dna="off"] .choices { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+  body[data-dna="off"] .dna-only { display: none !important; }
+  .choice { display: block; text-decoration: none; color: #fff; border-radius: 14px; padding: 22px 20px; text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.1s, filter 0.15s; }
+  .choice:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .choice-vsto { background: var(--vsto); }
+  .choice-dna { background: var(--dna); }
+  .choice .main { display: block; font-size: 1.25rem; font-weight: 700; }
+  .choice .sub { display: block; font-size: 0.9rem; opacity: 0.92; margin-top: 4px; }
+  .choice .ver { display: block; font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  .tag { display: inline-block; padding: 0 8px; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 700; }
+  .tag-vsto { background: var(--vsto); } .tag-dna { background: var(--dna); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+  @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
+  .back { margin: 0 0 16px; font-size: 0.9rem; }
+  .edition { display: inline-block; margin: 0 0 8px; padding: 2px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; color: #fff; background: var(--dna); }
+  .version-badge { display: inline-block; background: var(--dna); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-top: 12px; }
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .dl a { display: block; text-align: center; background: var(--dna); color: #fff; text-decoration: none; border-radius: 10px; padding: 14px; font-weight: 700; }
+  .dl a small { display: block; font-weight: 400; opacity: 0.9; }
+  .shot { border: 2px dashed var(--border); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); margin: 10px 0; }
+  ol li { margin-bottom: 6px; }
+  .warning { background: #fef3c7; border-left: 4px solid #fbbf24; color: #78350f; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+  @media (max-width: 640px) { .dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<p class="back"><a href="../">← 版を選ぶページへ</a></p>
+<header>
+  <p class="edition">Excel-DNA 版</p>
+  <h1>階層化フォーム (Kaiso)</h1>
+  <p class="subtitle">ファイル 1 つで使う版です。インストールはいりません。</p>
+  <span class="version-badge">v<!--dnaver-->3.1.0.64<!--/dnaver--></span>
+</header>
+
+<section id="bit">
+  <h2>1. Excel が 64bit か 32bit かを確かめる</h2>
+  <ol>
+    <li>Excel の［ファイル］→［アカウント］→［Excel のバージョン情報］を押す</li>
+    <li>いちばん上の行の終わりに「<strong>64 ビット</strong>」か「<strong>32 ビット</strong>」と書いてあります</li>
+  </ol>
+  <p class="shot">写真は準備中</p>
+</section>
+
+<section id="download">
+  <h2>2. ファイルをダウンロードする</h2>
+  <div class="dl">
+    <a href="IkiKaisoDna-64bit.xll" download>64 ビットの Excel 用<small>IkiKaisoDna-64bit.xll</small></a>
+    <a href="IkiKaisoDna-32bit.xll" download>32 ビットの Excel 用<small>IkiKaisoDna-32bit.xll</small></a>
+  </div>
+  <p>ダウンロードしたファイルは、消さない場所に置いてください（例: ドキュメントの中に「階層化DNA」フォルダを作って、そこに置く）。Excel はこの場所を覚えて、毎回ここから読み込みます。</p>
+</section>
+
+<section id="unblock">
+  <h2>3. ファイルのブロックを外す</h2>
+  <p>インターネットから落としたアドインは、Excel が読み込みを止めます。先にブロックを外します。</p>
+  <ol>
+    <li>置いたファイルを右クリック →［プロパティ］</li>
+    <li>［全般］の下の「セキュリティ」の「<strong>許可する</strong>」にチェックを入れて［OK］</li>
+  </ol>
+  <p class="shot">写真は準備中</p>
+  <p class="note">※「許可する」が無いときは、ブロックされていないので、そのまま次へ進んでください。</p>
+</section>
+
+<section id="install">
+  <h2>4. Excel にアドインとして登録する</h2>
+  <ol>
+    <li>Excel の［ファイル］→［オプション］→［アドイン］を開く</li>
+    <li>下の「管理」で「<strong>Excel アドイン</strong>」を選んで［設定］</li>
+    <li>［参照］を押し、置いたファイルを選んで［OK］</li>
+    <li>一覧に「<strong>階層化 DNA</strong>」が入り、チェックが付いていれば［OK］</li>
+    <li>リボンに「<strong>階層化 DNA</strong>」タブが出れば完了です</li>
+  </ol>
+  <p class="shot">写真は準備中</p>
+  <div class="warning">
+    <strong>Excel の信頼の設定が要ります</strong><br>
+    VBA を調べるため、［ファイル］→［オプション］→［トラスト センター］→［トラスト センターの設定］→［マクロの設定］で
+    「<strong>VBA プロジェクト オブジェクト モデルへのアクセスを信頼する</strong>」にチェックを入れてください。
+  </div>
+</section>
+
+<section id="update">
+  <h2>更新</h2>
+  <p>DNA 版は自動では更新されません。リボンの［更新確認］を押すと、このページが開きます。上の版の数字が新しくなっていたら、次の手順で置き換えます。</p>
+  <ol>
+    <li>Excel を全部閉じる</li>
+    <li>新しいファイルをダウンロードし、前と<strong>同じ場所・同じ名前</strong>で上書きする</li>
+    <li>「3. ファイルのブロックを外す」をもう一度する</li>
+    <li>Excel を開く（登録はそのまま使えます）</li>
+  </ol>
+</section>
+
+<section id="uninstall">
+  <h2>外し方</h2>
+  <ol>
+    <li>Excel の［ファイル］→［オプション］→［アドイン］→ 管理「Excel アドイン」→［設定］</li>
+    <li>「階層化 DNA」のチェックを外して［OK］</li>
+    <li>Excel を閉じてから、置いたファイルを消す</li>
+  </ol>
+  <p class="note">※ 設定は %LOCALAPPDATA%\KaisoDna に残ります。要らなければフォルダごと消してかまいません。</p>
+</section>
+
+<section id="both">
+  <h2>VSTO 版と両方入れたとき</h2>
+  <ul>
+    <li>リボンに「階層化」と「階層化 DNA」の 2 つのタブが並びます。どちらのボタンでも動きます</li>
+    <li>キーの割り当て（コマンド呼び出し・しおり・セルのスライド）は VSTO 版が使います。VSTO 版を外すと DNA 版が使います</li>
+    <li>設定は別々に持ちます（VSTO 版は %LOCALAPPDATA%\Kaiso、DNA 版は %LOCALAPPDATA%\KaisoDna）</li>
+    <li>VBA から呼ぶ名前は、VSTO 版が <code>IkiKaiso</code>、DNA 版が <code>IkiKaisoDna</code> です</li>
+  </ul>
+  <p class="shot">写真は準備中</p>
+</section>
+
+<section id="requirements">
+  <h2>動作要件</h2>
+  <table>
+    <tr><th>項目</th><th>要件</th></tr>
+    <tr><td>OS</td><td>Windows 10 / 11</td></tr>
+    <tr><td>Excel</td><td>2016 以降（Microsoft 365 を含む）。64bit・32bit どちらも可（ファイルを分けています）</td></tr>
+    <tr><td>.NET Framework</td><td>4.8（Windows 10 1903 以降・Windows 11 には最初から入っています）</td></tr>
+    <tr><td>VSTO Runtime・証明書</td><td>要りません</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>Copyright © Softex Celware 2026<br>
+  <a href="https://github.com/YujiFukami/IKI-Kaiso-VSTO">GitHub リポジトリ</a></p>
+</footer>
+
+</div>
+</body>
+</html>
